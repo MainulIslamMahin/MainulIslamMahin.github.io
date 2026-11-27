@@ -1,0 +1,27 @@
+# dependencies & build
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+# environment & secrets
+.env
+.env.*
+.demo-env
+.demo-secrets.psql
+*.local
+*.pem
+*.key
+# editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# private / working assets (never published)
+assets-work/
+**/originals/
+**/work/
+*.psd
+*.docx
+*_original.*

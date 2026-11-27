@@ -1,0 +1,33 @@
+.header { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.header .h2 { margin-top: 14px; }
+
+.timeline { position: relative; }
+.list { display: grid; gap: 48px; margin: 0; padding: 0; list-style: none; }
+.line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; transition: transform .1s linear; }
+
+.node { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; align-items: center; }
+.num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; border: 1px solid var(--line); font-family: var(--font-mono); font-size: .6875rem; z-index: 1; }
+.text { text-align: right; }
+.text h3 { margin-top: 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.desc { margin-top: 6px; font-size: .875rem; color: var(--muted); margin-left: auto; max-width: 42ch; }
+
+.card { --t: var(--tint-blue); position: relative; max-width: 360px; height: 220px; border-radius: var(--radius-card); overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--t) 40%, #fff), var(--t)); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; }
+.tint-peach { --t: var(--tint-peach); }
+.tint-lavender { --t: var(--tint-lavender); }
+.tint-lime { --t: #e9ffc0; }
+.big { position: absolute; right: 16px; top: 4px; font-size: 6rem; font-weight: 700; letter-spacing: -.05em; line-height: 1; color: rgba(17, 17, 17, .08); }
+.chips { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .75); font-size: .75rem; font-weight: 500; }
+
+@media (max-width: 899px) {
+  .header { text-align: left; margin-left: 0; }
+  .line { left: 14px; }
+  .node { grid-template-columns: 1fr; row-gap: 14px; padding-left: 48px; }
+  .num { left: 14px; top: 0; transform: translate(-50%, 0); }
+  .text { text-align: left; }
+  .desc { margin-left: 0; }
+  .card { height: 160px; max-width: none; }
+}

@@ -1,0 +1,125 @@
+<article class="cs">
+  <header class="cs-hero">
+    <div class="container">
+      <a class="back" routerLink="/" fragment="projects"><app-icon name="chevron-left" [size]="14" /> Back to projects</a>
+      <p class="eyebrow">Case study</p>
+      <h1>{{ p.title }}</h1>
+      <p class="sub">{{ p.subtitle }} · {{ p.ownership }}</p>
+      <div class="meta">
+        <span class="chip">{{ p.period }}</span>
+        <span class="chip">Solo developer</span>
+        @if (p.links.github; as gh) {
+          <a class="btn btn-white btn-sm" [href]="gh" target="_blank" rel="noopener">GitHub <app-icon name="arrow-up-right" [size]="14" /></a>
+        }
+      </div>
+      <ul class="facts">
+        @for (f of facts; track f.label) { <li><strong>{{ f.value }}</strong><span>{{ f.label }}</span></li> }
+      </ul>
+    </div>
+  </header>
+
+  <section class="container block" aria-labelledby="ov">
+    <p class="eyebrow">Overview</p>
+    <div class="two">
+      <h2 id="ov" class="h2" appReveal>From booking to report, in one system.</h2>
+      <div class="prose" appReveal>
+        <p>Diagnostic centers juggle appointments, an OPD queue, lab samples, report approval, billing and stock, often across
+          paper and separate tools. DCMS brings these workflows into one system with a Spring Boot REST API, an Angular staff
+          portal, the CuraZen patient portal and mobile apps.</p>
+        <p>It is a personal project, designed and built independently, end to end.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="roles">
+    <div class="two">
+      <div>
+        <p class="eyebrow">Access control</p>
+        <h2 id="roles" class="h3">6 roles, JWT authentication</h2>
+        <ul class="tags">@for (r of roles; track r) { <li class="chip">{{ r }}</li> }</ul>
+      </div>
+      <div>
+        <p class="eyebrow">Modules</p>
+        <h2 class="h3">What the system covers</h2>
+        <ul class="checks">
+          @for (m of modules; track m) { <li><span class="tick"><app-icon name="check" [size]="11" /></span>{{ m }}</li> }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="parts">
+    <p class="eyebrow">Parts</p>
+    <h2 id="parts" class="h2" appReveal>Three parts, one backend.</h2>
+    <div class="parts">
+      @for (part of p.parts; track part.index) {
+        <div class="part tint-{{ part.tint }}" appReveal>
+          <span class="idx">{{ part.index }}</span>
+          <h3 class="h3">{{ part.title }}</h3>
+          <p>{{ part.summary }}</p>
+          <p class="stack">{{ part.stack.join(' · ') }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="arch">
+    <p class="eyebrow">Architecture</p>
+    <h2 id="arch" class="h2">How it fits together</h2>
+    <figure class="arch" appReveal>
+      <svg viewBox="0 0 880 330" role="img" aria-labelledby="arch-t arch-d">
+        <title id="arch-t">DCMS architecture</title>
+        <desc id="arch-d">The Angular staff portal, the CuraZen patient portal, the Android app and the Flutter app all call one Spring Boot REST API secured with JWT, which stores data in PostgreSQL with Flyway migrations.</desc>
+        <g font-family="Manrope, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+          <g fill="#d6edfd"><rect x="10" y="20" width="195" height="64" rx="16" /><rect x="225" y="20" width="195" height="64" rx="16" fill="#fbe3cf" /><rect x="440" y="20" width="195" height="64" rx="16" fill="#e3c8fd" /><rect x="655" y="20" width="195" height="64" rx="16" fill="#e3c8fd" /></g>
+          <text x="107" y="49" fill="#111">Staff web portal</text><text x="107" y="68" fill="#5f6672" font-size="12" font-weight="500">Angular</text>
+          <text x="322" y="49" fill="#111">CuraZen patient portal</text><text x="322" y="68" fill="#5f6672" font-size="12" font-weight="500">Angular</text>
+          <text x="537" y="49" fill="#111">Android app</text><text x="537" y="68" fill="#5f6672" font-size="12" font-weight="500">Jetpack Compose</text>
+          <text x="752" y="49" fill="#111">Flutter app</text><text x="752" y="68" fill="#5f6672" font-size="12" font-weight="500">Dart</text>
+          <g stroke="#111" stroke-width="1.5" fill="none" marker-end="url(#ah)"><path d="M107 84 V130 H430 V150" /><path d="M322 84 V130" /><path d="M537 84 V130" /><path d="M752 84 V130 H430" /></g>
+          <rect x="250" y="150" width="360" height="70" rx="18" fill="#111" />
+          <text x="430" y="181" fill="#fff">Spring Boot REST API</text>
+          <text x="430" y="202" fill="#c9ff56" font-size="12" font-weight="500">34 controllers · JWT · Bean Validation</text>
+          <path d="M430 220 V250" stroke="#111" stroke-width="1.5" marker-end="url(#ah)" />
+          <rect x="310" y="252" width="240" height="64" rx="18" fill="#c9ff56" />
+          <text x="430" y="280" fill="#0e1a00">PostgreSQL</text>
+          <text x="430" y="299" fill="#0e1a00" font-size="12" font-weight="500">33 JPA entities · Flyway</text>
+        </g>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#111" /></marker></defs>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="container block" aria-labelledby="gal">
+    <p class="eyebrow">Screens</p>
+    <h2 id="gal" class="h2">Screenshots</h2>
+    <p class="caption">The interface uses the CuraZen brand across parts of the diagnostic center management system. All screenshots show fictional demo data.</p>
+    <ul class="gallery">
+      @for (g of gallery; track g.src; let i = $index) {
+        <li>
+          <button type="button" class="thumb" [class.phone]="g.device === 'phone'" (click)="open(i, $event)" [attr.aria-label]="'Open screenshot: ' + g.alt">
+            <img [src]="g.src" [alt]="g.alt" loading="lazy" decoding="async" [width]="g.device === 'phone' ? 712 : 1265" [height]="g.device === 'phone' ? 1448 : 1244" />
+            <span class="lbl">{{ g.label }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="container block end">
+    <a class="btn btn-lime" routerLink="/" fragment="projects"><app-icon name="chevron-left" [size]="14" /> Back to projects</a>
+    <a class="btn btn-white" routerLink="/" fragment="contact">Get in touch</a>
+  </section>
+</article>
+
+@if (lightbox() !== null) {
+  <div class="lb" #dialog role="dialog" aria-modal="true" [attr.aria-label]="gallery[lightbox()!].alt" (click)="close()">
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="gallery[lightbox()!].src" [alt]="gallery[lightbox()!].alt" />
+      <figcaption>{{ gallery[lightbox()!].alt }} · {{ gallery[lightbox()!].label }} · {{ lightbox()! + 1 }} / {{ gallery.length }}</figcaption>
+    </figure>
+    <button class="lb-btn lb-close" type="button" (click)="close(); $event.stopPropagation()" aria-label="Close"><app-icon name="close" [size]="18" /></button>
+    <button class="lb-btn lb-prev" type="button" (click)="step(-1); $event.stopPropagation()" aria-label="Previous screenshot"><app-icon name="chevron-left" [size]="18" /></button>
+    <button class="lb-btn lb-next" type="button" (click)="step(1); $event.stopPropagation()" aria-label="Next screenshot"><app-icon name="chevron-right" [size]="18" /></button>
+  </div>
+}

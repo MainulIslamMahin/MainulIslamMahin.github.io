@@ -1,0 +1,50 @@
+<header class="nav-wrap" [class.intro-hidden]="isHome() && !intro.done()">
+  <nav class="bar" [class.over-hero]="overHero()" aria-label="Main">
+    <a class="brand" routerLink="/" aria-label="Mainul Islam, home">
+      <img src="images/mi-monogram.svg" width="28" height="28" alt="" />
+      <span>{{ profile.logoName }}</span>
+    </a>
+
+    <ul class="links">
+      @for (l of links; track l.id) {
+        <li>
+          <a routerLink="/" [fragment]="l.id" [class.active]="isHome() && spy.activeSection() === l.id"
+             [attr.aria-current]="isHome() && spy.activeSection() === l.id ? 'true' : null">{{ l.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn-lime btn-sm cta" routerLink="/" fragment="contact">Contact Me</a>
+      <button #toggleBtn class="bar-toggle" type="button" (click)="toggle($event)"
+              [attr.aria-expanded]="menuOpen() || popoverOpen()" aria-controls="nav-menu"
+              [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+        <app-icon [name]="menuOpen() ? 'close' : 'grid'" [size]="18" />
+      </button>
+    </div>
+
+    @if (popoverOpen()) {
+      <div class="popover" id="nav-menu" role="menu">
+        <a role="menuitem" [href]="contact.github.url" target="_blank" rel="noopener"><app-icon name="github" /> GitHub profile</a>
+        <a role="menuitem" [href]="contact.linkedin.url" target="_blank" rel="noopener"><app-icon name="linkedin" /> LinkedIn</a>
+        <a role="menuitem" [href]="profile.cvUrl" download><app-icon name="download" /> Download CV</a>
+      </div>
+    }
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="sheet" id="nav-menu" role="dialog" aria-modal="true" aria-label="Menu">
+      <ul>
+        @for (l of links; track l.id) {
+          <li><a routerLink="/" [fragment]="l.id">{{ l.label }}</a></li>
+        }
+      </ul>
+      <div class="sheet-extra">
+        <a [href]="contact.github.url" target="_blank" rel="noopener"><app-icon name="github" /> GitHub</a>
+        <a [href]="contact.linkedin.url" target="_blank" rel="noopener"><app-icon name="linkedin" /> LinkedIn</a>
+        <a [href]="profile.cvUrl" download><app-icon name="download" /> Download CV</a>
+      </div>
+      <a class="btn btn-lime sheet-cta" routerLink="/" fragment="contact">Contact Me</a>
+    </div>
+  }
+</header>
