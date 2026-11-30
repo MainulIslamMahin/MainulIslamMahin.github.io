@@ -47,8 +47,8 @@ Unit tests: 8 of 8 pass. No content or data file changed.
 | Hero grey headline and paragraph | Opacity raised (.62 to .68, and .88 to .92) |
 | Photo bottom-right, bottom fade, logo strip | Match at 900 px and wider; beside the text on landscape phones; above the text on portrait phones and tablets |
 | Skill cards about 400 px tall | Deviation: 447 to 451 px at 1228 and 1440 px, and 486 px at 1024 px, so that the longest list fits |
-| Project cards, 56 px sticky strips | Stacking works. It is off when the window is shorter than 630 px (700 px below 1200 px wide) so nothing is hidden |
-| Project cards on phones | Deviation: O5 placeholder tiles are hidden below 900 px, so nobody swipes to an empty box. They stay on wider screens |
+| Project cards, sticky stacking | Rebuilt. Cards pin, stack, shrink slightly with depth and leave together at all sizes, phones included (the plan had no stacking below 900 px). Strips are 56 px, 52 px on phones, and 46 px in windows up to 500 px tall. With reduced motion the cards stack without shrinking |
+| Project card images | Deviation from O5: placeholder tiles removed. From 640 px, words are on the left and real screenshots on the right; card 01 shows its two key numbers instead. Below 640 px the case-study button is a round arrow |
 | Case study | Diagram arrows joined into one and centred; gallery rows end full at 900 px and wider and below 600 px |
 | Secondary text on tinted cards | Deviation: `#4a505b` instead of `#5f6672`, for contrast on lavender |
 | Journey, contact, fonts, wording | Wording and fonts unchanged; slightly larger small text, taller tap areas, tighter contact cards |
@@ -57,4 +57,5 @@ Unit tests: 8 of 8 pass. No content or data file changed.
 - With a mouse only, some buttons keep the compact 33 to 38 px design (the logo link is 28 px). All exceed 24 px.
 - On phones, the architecture diagram scrolls sideways so that its text stays at 12 px or more.
 - Text inside the app screenshots is small by nature; the gallery opens each one larger.
+- In very short windows (320×568, landscape phones, desktop windows near 520 px tall) the later project strips overlap fully or partly, because the card itself fills the screen.
 - Not tested: physical phones, Safari, Firefox, screen readers, Lighthouse.
