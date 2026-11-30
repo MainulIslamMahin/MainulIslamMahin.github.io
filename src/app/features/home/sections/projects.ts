@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DCMS } from '../../../core/data/projects.data';
 import { Project, ProjectPart } from '../../../core/models/content.model';
@@ -32,7 +32,8 @@ import { Icon } from '../../../shared/ui/icon';
           <div><dt class="eyebrow">Role</dt><dd>{{ part().role }}</dd></div>
           <div><dt class="eyebrow">Stack</dt><dd>{{ part().stack.join(' · ') }}</dd></div>
         </dl>
-        <div class="tiles">
+        <div class="tiles" [attr.tabindex]="swipes() && part().images.length ? 0 : null" [attr.role]="swipes() && part().images.length ? 'group' : null"
+             [attr.aria-label]="swipes() && part().images.length ? 'Screenshots, swipe sideways' : null">
           @for (t of tiles(); track $index) {
             @if (t) {
               <figure class="tile" [class.phone]="t.device === 'phone'">
@@ -59,6 +60,19 @@ export class ProjectCard {
   readonly n = input.required<number>();
   /** Always 3 tiles: approved screenshots first, then tinted placeholders (O5). */
   protected readonly tiles = computed(() => [0, 1, 2].map((i) => this.part().images[i] ?? null));
+  /** Below 900 px the tiles scroll sideways, so the row must be reachable by keyboard. */
+  protected readonly swipes = signal(false);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const mq = window.matchMedia('(max-width: 899px)');
+      const update = () => this.swipes.set(mq.matches);
+      update();
+      mq.addEventListener('change', update);
+      destroyRef.onDestroy(() => mq.removeEventListener('change', update));
+    });
+  }
 }
 
 @Component({

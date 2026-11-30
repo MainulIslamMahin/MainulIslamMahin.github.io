@@ -29,8 +29,8 @@ export class ScrollSpyService {
     if (!this.isBrowser || typeof IntersectionObserver === 'undefined') return;
     this.heroObserver?.disconnect();
     this.heroObserver = new IntersectionObserver(([e]) => this.heroInView.set(e.isIntersecting), {
-      rootMargin: '-80px 0px 0px 0px',
-      threshold: 0.12,
+      // leaves the "over the hero" state before the navbar reaches the white fade
+      rootMargin: '-72px 0px 0px 0px',
     });
     this.heroObserver.observe(el);
   }

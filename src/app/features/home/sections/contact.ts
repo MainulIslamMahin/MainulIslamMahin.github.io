@@ -53,10 +53,10 @@ import { Icon } from '../../../shared/ui/icon';
     .intro .lead { margin: 16px 0 26px; }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
     .item { position: relative; display: grid; gap: 6px; padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, .85); box-shadow: var(--shadow-soft); min-width: 0; }
-    .item a { font-weight: 600; font-size: .875rem; text-decoration: none; overflow-wrap: anywhere; }
+    .item a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: .875rem; text-decoration: none; overflow-wrap: anywhere; }
     .item a:hover { text-decoration: underline; }
     .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #f1f4f7; margin-bottom: 6px; }
-    .copy { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 50%; border: 0; display: grid; place-items: center;
+    .copy { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center;
       background: #f4f5f7; cursor: pointer; }
     .copy:hover { background: var(--accent); }
     @media (max-width: 899px) { .panel { grid-template-columns: 1fr; padding: 28px 20px; } .cards { grid-template-columns: 1fr; } }

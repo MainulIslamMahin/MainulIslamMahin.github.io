@@ -8,7 +8,7 @@
 
 .node { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; align-items: center; }
 .num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%;
-  display: grid; place-items: center; background: #fff; border: 1px solid var(--line); font-family: var(--font-mono); font-size: .6875rem; z-index: 1; }
+  display: grid; place-items: center; background: #fff; border: 1px solid var(--line); font-family: var(--font-mono); font-size: .75rem; z-index: 1; }
 .text { text-align: right; }
 .text h3 { margin-top: 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
 .desc { margin-top: 6px; font-size: .875rem; color: var(--muted); margin-left: auto; max-width: 42ch; }
@@ -20,7 +20,7 @@
 .tint-lime { --t: #e9ffc0; }
 .big { position: absolute; right: 16px; top: 4px; font-size: 6rem; font-weight: 700; letter-spacing: -.05em; line-height: 1; color: rgba(17, 17, 17, .08); }
 .chips { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
-.chips li { padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .75); font-size: .75rem; font-weight: 500; }
+.chips li { padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-small); font-weight: 500; }
 
 @media (max-width: 899px) {
   .header { text-align: left; margin-left: 0; }

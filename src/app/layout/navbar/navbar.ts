@@ -1,5 +1,5 @@
 import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, signal, viewChild,
+  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, viewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
@@ -48,6 +48,14 @@ export class Navbar {
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed(inject(DestroyRef)))
       .subscribe(() => this.closeAll());
+    // rotating or widening the window past the mobile layout closes the sheet and unlocks scrolling
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const mq = window.matchMedia('(min-width: 900px)');
+      const onChange = () => { if (mq.matches) this.menuOpen.set(false); else this.popoverOpen.set(false); };
+      mq.addEventListener('change', onChange);
+      destroyRef.onDestroy(() => mq.removeEventListener('change', onChange));
+    });
     effect(() => {
       if (typeof document !== 'undefined') document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
     });

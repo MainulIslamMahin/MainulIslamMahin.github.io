@@ -9,7 +9,10 @@
   --bg: #ffffff;
   --hero-from: #5b7a95;
   --hero-to: #91a4b6;
-  --hero-text-scrim: linear-gradient(90deg, rgba(34, 52, 70, 0.62), rgba(34, 52, 70, 0.5) 45%, rgba(34, 52, 70, 0) 78%);
+  --hero-text-scrim: linear-gradient(90deg, rgba(34, 52, 70, 0.64), rgba(34, 52, 70, 0.6) 56%, rgba(34, 52, 70, 0) 88%);
+  /* stacked hero (text below the photo): the scrim runs top to bottom */
+  --hero-text-scrim-stacked: linear-gradient(180deg, rgba(34, 52, 70, 0.3), rgba(34, 52, 70, 0.68) 42%);
+  --on-tint: #4a505b; /* secondary text on tinted cards, AA on all three tints */
   --tint-blue: #d6edfd;
   --tint-peach: #fbe3cf;
   --tint-lavender: #e3c8fd;
@@ -23,6 +26,7 @@
   --nav-h: 48px;
   --nav-top: 16px;
   --btn-h: 38px;
+  --btn-sm-h: 34px;
 
   --shadow-soft: 0 8px 30px rgba(17, 17, 17, 0.06);
   --glow-lime: 0 6px 24px rgba(201, 255, 86, 0.45);
@@ -35,7 +39,7 @@
   --fs-h3: clamp(1.25rem, 1.8vw, 1.625rem);
   --fs-body: 0.9375rem;
   --fs-small: 0.8125rem;
-  --fs-eyebrow: 0.71875rem;
+  --fs-eyebrow: 0.75rem;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -46,6 +50,7 @@
 @media (max-width: 599px) {
   :root { --section-space: 72px; }
 }
-@media (hover: none) {
-  :root { --btn-h: 44px; }
+/* Touch screens and small windows: 44 px minimum targets (the mouse design stays compact) */
+@media (any-pointer: coarse), (max-width: 899px) {
+  :root { --btn-h: 44px; --btn-sm-h: 44px; --nav-h: 56px; }
 }

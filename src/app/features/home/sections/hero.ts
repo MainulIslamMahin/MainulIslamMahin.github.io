@@ -9,11 +9,12 @@ import { ScrollSpyService } from '../../../core/services/scroll-spy.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    <section class="hero on-dark" id="home" #hero aria-labelledby="hero-title">
+    <section class="hero on-dark" id="home" aria-labelledby="hero-title">
       <div class="backdrop" aria-hidden="true">
         <span class="light l1"></span><span class="light l2"></span><span class="light l3"></span>
         <span class="scrim"></span>
       </div>
+      <span class="nav-zone" #navZone aria-hidden="true"></span>
 
       <div class="container inner">
         <div class="text" [class.intro-hidden]="!intro.done()">
@@ -54,11 +55,11 @@ export class Hero {
   protected readonly srcset = PROFILE.photo.sources.map((s) => `${s.src} ${s.width}w`).join(", ");
   protected readonly intro = inject(IntroService);
   private readonly spy = inject(ScrollSpyService);
-  private readonly heroEl = viewChild.required<ElementRef<HTMLElement>>('hero');
+  private readonly navZone = viewChild.required<ElementRef<HTMLElement>>('navZone');
 
   constructor() {
     afterNextRender(() => {
-      this.spy.observeHero(this.heroEl().nativeElement);
+      this.spy.observeHero(this.navZone().nativeElement);
       this.intro.start();
     });
   }

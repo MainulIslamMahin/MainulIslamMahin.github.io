@@ -42,14 +42,14 @@ import { Icon } from '../../shared/ui/icon';
   styles: `
     .footer { border-top: 1px solid var(--line); padding-top: 64px; overflow: hidden; }
     .top { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: start; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
     .tag { color: var(--muted); font-size: var(--fs-small); margin-top: 10px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-    .nav a { font-size: var(--fs-small); font-weight: 500; text-decoration: none; color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: var(--fs-small); font-weight: 500; text-decoration: none; color: var(--muted); }
     .nav a:hover { color: var(--ink); }
     .right { display: grid; justify-items: end; gap: 14px; }
     .icons { display: flex; gap: 6px; }
-    .icons a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #f4f5f7; }
+    .icons a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #f4f5f7; }
     .icons a:hover { background: var(--accent); color: var(--accent-ink); }
     .bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; color: var(--muted); font-size: var(--fs-small); }
     .wordmark { font-size: 13vw; font-weight: 700; letter-spacing: -0.04em; line-height: .8; text-align: center; white-space: nowrap;

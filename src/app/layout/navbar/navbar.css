@@ -15,17 +15,17 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .bar { background: rgba(255, 255, 255, .92); }
 }
-.bar.over-hero { background: rgba(255, 255, 255, .18); color: #fff; }
+.bar.over-hero { background: rgba(44, 62, 81, .74); border-color: rgba(255, 255, 255, .35); color: #fff; }
 
 .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 600; font-size: .875rem; white-space: nowrap; }
 
 .links { display: flex; gap: 4px; margin-inline: auto; }
 .links a {
   position: relative; display: inline-block; padding: 6px 10px; border-radius: var(--radius-pill);
-  font-size: var(--fs-small); font-weight: 500; text-decoration: none; opacity: .82; transition: opacity .2s;
+  font-size: var(--fs-small); font-weight: 500; text-decoration: none; transition: opacity .2s;
 }
-.links a:hover { opacity: 1; }
-.links a.active { opacity: 1; font-weight: 600; }
+.links a:hover { opacity: .8; }
+.links a.active { font-weight: 600; }
 .links a.active::after {
   content: ''; position: absolute; left: 50%; bottom: 0; width: 4px; height: 4px; margin-left: -2px;
   border-radius: 50%; background: currentColor;
@@ -55,10 +55,22 @@
   width: var(--container); margin: 10px auto 0; padding: 20px; border-radius: 24px;
   background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
   box-shadow: 0 16px 40px rgba(17, 17, 17, .14); color: var(--ink); animation: pop .2s var(--ease-out);
+  max-height: calc(100vh - var(--nav-top) - var(--nav-h) - 22px);
+  max-height: calc(100dvh - var(--nav-top) - var(--nav-h) - 22px);
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .sheet ul a { display: block; padding: 12px 6px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid var(--line); }
 .sheet-extra { display: grid; margin: 12px 0; }
 .sheet-cta { width: 100%; }
+.sheet-extra a { min-height: 44px; }
+
+@media (any-pointer: coarse), (max-width: 899px) {
+  .bar { padding: 5px 5px 5px 12px; }
+  .brand { min-height: 44px; }
+  .bar-toggle { width: 44px; height: 44px; }
+  .links a { padding: 11px 10px; min-width: 44px; min-height: 44px; text-align: center; }
+  .popover a { min-height: 44px; }
+}
 
 @media (max-width: 899px) {
   .links { display: none; }

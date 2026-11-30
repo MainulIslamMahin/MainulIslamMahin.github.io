@@ -66,16 +66,16 @@
   <section class="container block" aria-labelledby="arch">
     <p class="eyebrow">Architecture</p>
     <h2 id="arch" class="h2">How it fits together</h2>
-    <figure class="arch" appReveal>
+    <figure class="arch" appReveal tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
       <svg viewBox="0 0 880 330" role="img" aria-labelledby="arch-t arch-d">
         <title id="arch-t">DCMS architecture</title>
         <desc id="arch-d">The Angular staff portal, the CuraZen patient portal, the Android app and the Flutter app all call one Spring Boot REST API secured with JWT, which stores data in PostgreSQL with Flyway migrations.</desc>
         <g font-family="Manrope, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
           <g fill="#d6edfd"><rect x="10" y="20" width="195" height="64" rx="16" /><rect x="225" y="20" width="195" height="64" rx="16" fill="#fbe3cf" /><rect x="440" y="20" width="195" height="64" rx="16" fill="#e3c8fd" /><rect x="655" y="20" width="195" height="64" rx="16" fill="#e3c8fd" /></g>
-          <text x="107" y="49" fill="#111">Staff web portal</text><text x="107" y="68" fill="#5f6672" font-size="12" font-weight="500">Angular</text>
-          <text x="322" y="49" fill="#111">CuraZen patient portal</text><text x="322" y="68" fill="#5f6672" font-size="12" font-weight="500">Angular</text>
-          <text x="537" y="49" fill="#111">Android app</text><text x="537" y="68" fill="#5f6672" font-size="12" font-weight="500">Jetpack Compose</text>
-          <text x="752" y="49" fill="#111">Flutter app</text><text x="752" y="68" fill="#5f6672" font-size="12" font-weight="500">Dart</text>
+          <text x="107" y="49" fill="#111">Staff web portal</text><text x="107" y="68" fill="#4a505b" font-size="12" font-weight="500">Angular</text>
+          <text x="322" y="49" fill="#111">CuraZen patient portal</text><text x="322" y="68" fill="#4a505b" font-size="12" font-weight="500">Angular</text>
+          <text x="537" y="49" fill="#111">Android app</text><text x="537" y="68" fill="#4a505b" font-size="12" font-weight="500">Jetpack Compose</text>
+          <text x="752" y="49" fill="#111">Flutter app</text><text x="752" y="68" fill="#4a505b" font-size="12" font-weight="500">Dart</text>
           <g stroke="#111" stroke-width="1.5" fill="none" marker-end="url(#ah)"><path d="M107 84 V130 H430 V150" /><path d="M322 84 V130" /><path d="M537 84 V130" /><path d="M752 84 V130 H430" /></g>
           <rect x="250" y="150" width="360" height="70" rx="18" fill="#111" />
           <text x="430" y="181" fill="#fff">Spring Boot REST API</text>
@@ -97,7 +97,7 @@
     <ul class="gallery">
       @for (g of gallery; track g.src; let i = $index) {
         <li>
-          <button type="button" class="thumb" [class.phone]="g.device === 'phone'" (click)="open(i, $event)" [attr.aria-label]="'Open screenshot: ' + g.alt">
+          <button type="button" class="thumb" [class.phone]="g.device === 'phone'" (click)="open(i, $event)" [attr.aria-label]="g.label + ': open screenshot, ' + g.alt">
             <img [src]="g.src" [alt]="g.alt" loading="lazy" decoding="async" [width]="g.device === 'phone' ? 712 : 1265" [height]="g.device === 'phone' ? 1448 : 1244" />
             <span class="lbl">{{ g.label }}</span>
           </button>
