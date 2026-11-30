@@ -52,8 +52,8 @@ import { Icon } from '../../../shared/ui/icon';
     .intro .h2 { margin-top: 14px; }
     .intro .lead { margin: 16px 0 26px; }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
-    .item { position: relative; display: grid; gap: 6px; padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, .85); box-shadow: var(--shadow-soft); min-width: 0; }
-    .item a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: .875rem; text-decoration: none; overflow-wrap: anywhere; }
+    .item { position: relative; display: grid; gap: 4px; align-content: start; padding: 18px 18px 14px; border-radius: 18px; background: rgba(255, 255, 255, .85); box-shadow: var(--shadow-soft); min-width: 0; }
+    .item a { display: inline-flex; align-items: flex-start; padding-top: 4px; min-height: 44px; font-weight: 600; font-size: .875rem; text-decoration: none; overflow-wrap: anywhere; }
     .item a:hover { text-decoration: underline; }
     .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #f1f4f7; margin-bottom: 6px; }
     .copy { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center;

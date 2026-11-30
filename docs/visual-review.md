@@ -48,8 +48,10 @@ Unit tests: 8 of 8 pass. No content or data file changed.
 | Photo bottom-right, bottom fade, logo strip | Match at 900 px and wider; beside the text on landscape phones; above the text on portrait phones and tablets |
 | Skill cards about 400 px tall | Deviation: 447 to 451 px at 1228 and 1440 px, and 486 px at 1024 px, so that the longest list fits |
 | Project cards, 56 px sticky strips | Stacking works. It is off when the window is shorter than 630 px (700 px below 1200 px wide) so nothing is hidden |
+| Project cards on phones | Deviation: O5 placeholder tiles are hidden below 900 px, so nobody swipes to an empty box. They stay on wider screens |
+| Case study | Diagram arrows joined into one and centred; gallery rows end full at 900 px and wider and below 600 px |
 | Secondary text on tinted cards | Deviation: `#4a505b` instead of `#5f6672`, for contrast on lavender |
-| Journey, contact, fonts, wording | Unchanged, apart from slightly larger small text and taller tap areas |
+| Journey, contact, fonts, wording | Wording and fonts unchanged; slightly larger small text, taller tap areas, tighter contact cards |
 
 ## Known limits
 - With a mouse only, some buttons keep the compact 33 to 38 px design (the logo link is 28 px). All exceed 24 px.

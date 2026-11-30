@@ -44,8 +44,8 @@ import { Icon } from '../../shared/ui/icon';
     .top { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: start; }
     .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
     .tag { color: var(--muted); font-size: var(--fs-small); margin-top: 10px; }
-    .nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-    .nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: var(--fs-small); font-weight: 500; text-decoration: none; color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; margin-left: -9px; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 9px; font-size: var(--fs-small); font-weight: 500; text-decoration: none; color: var(--muted); }
     .nav a:hover { color: var(--ink); }
     .right { display: grid; justify-items: end; gap: 14px; }
     .icons { display: flex; gap: 6px; }

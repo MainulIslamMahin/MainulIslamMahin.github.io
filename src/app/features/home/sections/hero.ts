@@ -28,7 +28,7 @@ import { ScrollSpyService } from '../../../core/services/scroll-spy.service';
         </div>
 
         <div class="photo">
-          <img [src]="p.photo.sources[2].src" [attr.srcset]="srcset" sizes="(max-width: 899px) 70vw, 46vw" [width]="p.photo.width" [height]="p.photo.height" fetchpriority="high" decoding="async" [alt]="p.photo.alt" />
+          <img [src]="p.photo.sources[2].src" [attr.srcset]="srcset" sizes="(max-width: 899px) min(88vw, 480px), 46vw" [width]="p.photo.width" [height]="p.photo.height" fetchpriority="high" decoding="async" [alt]="p.photo.alt" />
         </div>
       </div>
 

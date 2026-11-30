@@ -32,8 +32,8 @@ import { Icon } from '../../../shared/ui/icon';
           <div><dt class="eyebrow">Role</dt><dd>{{ part().role }}</dd></div>
           <div><dt class="eyebrow">Stack</dt><dd>{{ part().stack.join(' · ') }}</dd></div>
         </dl>
-        <div class="tiles" [attr.tabindex]="swipes() && part().images.length ? 0 : null" [attr.role]="swipes() && part().images.length ? 'group' : null"
-             [attr.aria-label]="swipes() && part().images.length ? 'Screenshots, swipe sideways' : null">
+        <div class="tiles" [class.empty]="!part().images.length" [class.single]="part().images.length === 1" [attr.tabindex]="swipes() && part().images.length > 1 ? 0 : null" [attr.role]="swipes() && part().images.length > 1 ? 'group' : null"
+             [attr.aria-label]="swipes() && part().images.length > 1 ? 'Screenshots, swipe sideways' : null">
           @for (t of tiles(); track $index) {
             @if (t) {
               <figure class="tile" [class.phone]="t.device === 'phone'">

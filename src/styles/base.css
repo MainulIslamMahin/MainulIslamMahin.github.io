@@ -44,6 +44,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 32px); }
 }
 .h2 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
 .h3 { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+p { text-wrap: pretty; }
 .lead { color: var(--muted); max-width: 60ch; }
 .small { font-size: var(--fs-small); font-weight: 500; }
 
